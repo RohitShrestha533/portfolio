@@ -1,20 +1,29 @@
-import { motion } from 'framer-motion'
-import { Github, Linkedin, Heart, ArrowUp, Mail, Download, MapPin, Sparkles } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import personal from '../../data/personal.json'
+import { motion } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Heart,
+  ArrowUp,
+  Mail,
+  Download,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import personal from "../../data/personal.json";
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/experience', label: 'Experience' },
-  { to: '/contact', label: 'Contact' },
-]
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/experience", label: "Experience" },
+  { to: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <footer className="bg-dark-900 text-gray-400 pt-16 pb-8 border-t border-white/5 relative overflow-hidden">
@@ -32,7 +41,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
-              Fullstack Developer &amp; Dean's List graduate (3.76 CGPA). Crafting responsive, scalable web platforms and SaaS solutions.
+              Fullstack Developer &amp; Dean's List graduate (3.76 CGPA).
+              Crafting responsive, scalable web platforms and SaaS solutions.
             </p>
             <div className="flex items-center gap-2">
               <a
@@ -89,16 +99,16 @@ export default function Footer() {
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {[
-                'React.js',
-                'TypeScript',
-                'TanStack Query',
-                'Zustand',
-                'Node.js',
-                'REST APIs',
-                'Tailwind CSS',
-                'React Native',
-                'SaaS & LMS',
-                'CI/CD Workflows',
+                "React.js",
+                "TypeScript",
+                "TanStack Query",
+                "Zustand",
+                "Node.js",
+                "REST APIs",
+                "Tailwind CSS",
+                "React Native",
+                "SaaS & LMS",
+                "CI/CD Workflows",
               ].map((tech) => (
                 <span
                   key={tech}
@@ -118,7 +128,10 @@ export default function Footer() {
             <div className="space-y-2 text-xs sm:text-sm text-gray-400 mb-4">
               <p className="flex items-center gap-2 truncate">
                 <Mail size={13} className="text-accent-500 flex-shrink-0" />
-                <a href={`mailto:${personal.email}`} className="hover:text-accent-400 transition-colors">
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="hover:text-accent-400 transition-colors"
+                >
                   {personal.email}
                 </a>
               </p>
@@ -142,24 +155,11 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="pt-8 border-t border-dark-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <p>
-            &copy; {new Date().getFullYear()} Rohit Shrestha. All rights reserved.
+            &copy; {new Date().getFullYear()} Rohit Shrestha. All rights
+            reserved.
           </p>
-
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1">
-              Built with React &amp; Tailwind CSS
-            </span>
-            <button
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="p-2 rounded-xl bg-dark-800 hover:bg-accent-500 hover:text-white text-gray-400 transition-all flex items-center gap-1.5"
-            >
-              <span>Top</span>
-              <ArrowUp size={13} />
-            </button>
-          </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
